@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Специалист по дизайну цифровых музеев — Mattee</title>
+<link rel="stylesheet" href="reset.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+
+    <header class="header">
+      <a class="logo" href="./index.html" aria-label="Mattee — главная">
+        <svg width="58" height="26" viewBox="0 0 58 26" fill="none" aria-hidden="true">
+          <rect x="4" y="1" width="4" height="24" rx="2" fill="#131316"/>
+          <text x="10" y="21" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#131316">DC</text>
+          <rect x="15.5" y="8" width="7.5" height="7.5" rx="1.5" fill="#131316" transform="rotate(18 19 12)"/>
+        </svg>
+      </a>
+      <nav class="nav">
+        <a href="#vacancy">Вакансии</a>
+        <a href="#publish">Работодателям</a>
+      </nav>
+      <button class="btn-publish" data-toast="Форма публикации появится после запуска сервиса">Опубликовать</button>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div class="crumbs">
+      <a href="#vacancy">Вакансии</a><span class="sep">/</span>
+      <a href="#company">Вконтакте</a><span class="sep">/</span>
+      <span class="trail sep"></span><span class="trail">Специалист по дизайну цифровых музеев</span>
+    </div>
+
+    <div class="alt-title">Художник концепт-арта</div>
+
+    <div class="title-block">
+      <div class="company-tag">Вконтакте</div>
+      <h1>Специалист по дизайну цифровых музеев</h1>
+    </div>
+
+    <div class="meta-row">
+      <span class="badge badge-salary">60 000 - 70 000 ₽</span>
+      <span class="badge badge-type">Стажировка</span>
+      <span class="posted">Опубликована 3 дня назад</span>
+    </div>
+
+    <div class="main">
+
+      <div class="side">
+        <div class="card">
+          <h3>Отклик</h3>
+          <button class="btn btn-primary" data-toggle="Отклик отправлен">Откликнуться</button>
+          <button class="btn btn-outline" data-toggle="Жалоба отправлена">Пожаловаться</button>
+        </div>
+
+        <div class="card" id="company">
+          <div class="vk-row">
+            <span class="vk-logo">vk</span>
+            <h3>ВКонтакте</h3>
+          </div>
+          <p class="company-desc">Универсальное средство для общения и поиска друзей и одноклассников, которым ежедневно пользуются десятки миллионов человек.</p>
+          <button class="btn btn-outline" data-toast="Сайт компании: vk.company">Сайт компании</button>
+        </div>
+      </div>
+
+      <div class="details" id="vacancy">
+        <section>
+          <h3>Какие задачи нужно выполнять?</h3>
+          <ul>
+            <li>Создание концепций и дизайна новых музеев и выставок;</li>
+            <li>Посещение музеев Москвы с целью выявления возможностей для добавления иммерсивных средств в экспозициях;</li>
+            <li>Сопровождение процесса продаж цифровой техники (голограммы, интерактивные бинокли и др.);</li>
+            <li>Подготовка презентаций, постов в социальных сетях;</li>
+            <li>Подготовка писем для организаций и музеев.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Что мы требуем?</h3>
+          <ul>
+            <li>Образование в области digital creativity</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Какие условия?</h3>
+          <ul>
+            <li>Зарплата 150 тысяч в месяц;</li>
+            <li>Частично удалённый формат занятости</li>
+          </ul>
+        </section>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="footer" id="publish">
+    <div class="f-left">
+      <div class="f-brand">
+        <span class="f-name">Mattee</span>
+        <button class="f-pub" data-toast="Форма публикации появится после запуска сервиса">Опубликовать вакансию</button>
+      </div>
+      <div class="f-copy">© 2025</div>
+    </div>
+    <div class="f-links">
+      <a href="#vacancy">Вакансии</a>
+      <a href="#publish">Работодателям</a>
+      <a href="https://t.me/mattee_jobs" target="_blank" rel="noopener">Telegram</a>
+      <a href="mailto:support@mattee.ru">Техподдержка</a>
+    </div>
+  </footer>
+</div>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-panel">
+    <button class="menu-close" id="menuClose" aria-label="Закрыть меню">✕</button>
+    <a href="#vacancy" data-close>Вакансии</a>
+    <a href="#publish" data-close>Работодателям</a>
+    <a href="https://t.me/mattee_jobs" target="_blank" rel="noopener">Telegram</a>
+    <a href="mailto:support@mattee.ru">Техподдержка</a>
+    <button class="m-pub" data-close data-toast="Форма публикации появится после запуска сервиса">Опубликовать вакансию</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer = null;
+    function show(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+    document.querySelectorAll('[data-toast]').forEach(function (el) {
+      el.addEventListener('click', function () { show(el.getAttribute('data-toast')); });
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (el) {
+      var original = el.textContent;
+      var doneText = el.getAttribute('data-toggle');
+      var active = false;
+      el.addEventListener('click', function () {
+        active = !active;
+        el.textContent = active ? doneText : original;
+        el.classList.toggle('done', active);
+      });
+    });
+
+    var menu = document.getElementById('menu');
+    var burger = document.getElementById('burger');
+    var closeBtn = document.getElementById('menuClose');
+    function openMenu() {
+      menu.classList.add('open');
+      menu.setAttribute('aria-hidden', 'false');
+      burger.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      menu.classList.remove('open');
+      menu.setAttribute('aria-hidden', 'true');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+    burger.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    menu.addEventListener('click', function (e) { if (e.target === menu) closeMenu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    menu.querySelectorAll('[data-close]').forEach(function (el) {
+      el.addEventListener('click', closeMenu);
+    });
+  })();
+</script>
+
+</body>
+</html>
